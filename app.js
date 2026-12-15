@@ -1,7 +1,7 @@
 // Radar Fiscal da Reforma — protótipo estático (dados 100% fictícios)
 const $ = s => document.querySelector(s);
 const brl = v => v.toLocaleString('pt-BR', {style:'currency', currency:'BRL', maximumFractionDigits:0});
-const FOOT = '<footer>Sem acesso ao ERP · previsto: processamento no Brasil, sem treinar modelos com os dados, exclusão em 30 dias · Valores fictícios · Retentiva Consultoria</footer>';
+const FOOT = '<footer><span class="rule"></span>Sem acesso ao ERP · previsto: processamento no Brasil, sem treinar modelos com os dados, exclusão em 30 dias · Valores fictícios · Retentiva Consultoria</footer>';
 
 const FL = (a) => { const n=['IA','Regras','Contador auditor','Parecer','Cliente'];
   return '<div class="flow">'+n.map((x,i)=>`<span class="${a[i]==1?'ok':a[i]==2?'wait':''}">${x} ${a[i]==1?'✓':a[i]==2?'⏳':''}</span>`).join('→')+'</div>'; };
@@ -76,7 +76,7 @@ function pDiv(){ const rows=DIV.filter(r=>fTipo==='Todos'||r.t===fTipo);
 const CRED=[['Insumos de produção',31050,27],['Frete (CT-e)',17670,14],['Energia elétrica',6240,3],['Serviços de manutenção',4380,9],['Bens do ativo imobilizado',3910,2],['Aluguel e locação',2160,2]];
 function pCred(){ const max=Math.max(...CRED.map(c=>c[1])), W=520, bh=34;
  const svg=`<svg viewBox="0 0 ${W} ${CRED.length*(bh+12)}" width="100%" role="img" aria-label="Créditos por categoria">${CRED.map((c,i)=>{const w=(c[1]/max)*(W-220);const y=i*(bh+12);
-  return `<text x="0" y="${y+21}" font-size="12" fill="#14213d">${c[0]}</text><rect x="160" y="${y}" width="${w}" height="${bh}" rx="5" fill="${i%2?'#1c3a66':'#0b1f3a'}"/><text x="${165+w}" y="${y+21}" font-size="12" fill="#b8913a" font-weight="700">${brl(c[1])}</text>`;}).join('')}</svg>`;
+  return `<text x="0" y="${y+21}" font-size="12" fill="#14213d">${c[0]}</text><rect x="160" y="${y}" width="${w}" height="${bh}" rx="1" fill="${i%2?'#3a5378':'#0b1f3a'}"/><text x="${165+w}" y="${y+21}" font-size="12" fill="#8a6a35" font-weight="600">${brl(c[1])}</text>`;}).join('')}</svg>`;
  const tot=CRED.reduce((s,c)=>s+c[1],0);
  return `<header class="pg"><h1>Créditos IBS/CBS não aproveitados</h1><p>Créditos identificados com evidência por nota · sujeitos a revisão do contador e parecer</p></header>
  <section class="kpis"><div class="kpi"><div class="l">Total identificado</div><div class="v g">${brl(tot)}</div><div class="s">soma das categorias (simulação)</div></div>
@@ -99,7 +99,7 @@ function pSim(){ return `<header class="pg"><h1>Simulador de split payment</h1><
  </div></div>
  <section class="out" id="simout"></section>
  <div class="card"><h2>Mês a mês <small>Débito retido na hora × crédito das compras devolvido após o prazo</small></h2><div id="simchart"></div>
- <div class="legend"><span><i style="background:#b42318"></i>Débito retido</span><span><i style="background:#0a7a42"></i>Crédito devolvido</span><span><i style="background:#b8913a"></i>Saldo preso acumulado</span></div></div>${FOOT}`; }
+ <div class="legend"><span><i style="background:#9b3b35"></i>Débito retido</span><span><i style="background:#3f6b53"></i>Crédito devolvido</span><span><i style="background:#b08d57"></i>Saldo preso acumulado</span></div></div>${FOOT}`; }
 function calcSim(){ ['fat','pct','prazo','cbs','ibs'].forEach(k=>{const v=parseFloat($('#s_'+k).value);SIM[k]=isNaN(v)?0:v;});
  const al=(SIM.cbs+SIM.ibs)/100, deb=SIM.fat*al, cred=SIM.fat*SIM.pct/100*al, lag=SIM.prazo/30;
  const M=['Jan','Fev','Mar','Abr','Mai','Jun'], data=M.map((m,i)=>{
@@ -115,12 +115,12 @@ function calcSim(){ ['fat','pct','prazo','cbs','ibs'].forEach(k=>{const v=parseF
  const W=600,H=240,P=40,mx=Math.max(deb,...data.map(d=>Math.max(d.dev,d.preso)),1),bw=(W-P)/6;
  const y=v=>H-25-(v/mx)*(H-45);
  $('#simchart').innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%">
- <line x1="${P}" y1="${H-25}" x2="${W}" y2="${H-25}" stroke="#ccd"/>
- ${data.map((d,i)=>{const x=P+i*bw+8;return `<rect x="${x}" y="${y(d.deb)}" width="${bw/2-10}" height="${H-25-y(d.deb)}" fill="#b42318" rx="3"/>
-  <rect x="${x+bw/2-8}" y="${y(d.dev)}" width="${bw/2-10}" height="${H-25-y(d.dev)}" fill="#0a7a42" rx="3"/>
+ <line x1="${P}" y1="${H-25}" x2="${W}" y2="${H-25}" stroke="#d9d3c4"/>
+ ${data.map((d,i)=>{const x=P+i*bw+8;return `<rect x="${x}" y="${y(d.deb)}" width="${bw/2-10}" height="${H-25-y(d.deb)}" fill="#9b3b35" rx="1"/>
+  <rect x="${x+bw/2-8}" y="${y(d.dev)}" width="${bw/2-10}" height="${H-25-y(d.dev)}" fill="#3f6b53" rx="1"/>
   <text x="${x+bw/2-10}" y="${H-8}" font-size="12" text-anchor="middle" fill="#5b6b82">${d.m}</text>`;}).join('')}
- <polyline fill="none" stroke="#b8913a" stroke-width="3" points="${data.map((d,i)=>`${P+i*bw+bw/2-2},${y(d.preso)}`).join(' ')}"/>
- ${data.map((d,i)=>`<circle cx="${P+i*bw+bw/2-2}" cy="${y(d.preso)}" r="4" fill="#b8913a"/>`).join('')}
+ <polyline fill="none" stroke="#b08d57" stroke-width="2" points="${data.map((d,i)=>`${P+i*bw+bw/2-2},${y(d.preso)}`).join(' ')}"/>
+ ${data.map((d,i)=>`<circle cx="${P+i*bw+bw/2-2}" cy="${y(d.preso)}" r="3.5" fill="#b08d57"/>`).join('')}
  <text x="${P-4}" y="${y(mx)+4}" font-size="10" text-anchor="end" fill="#5b6b82">${Math.round(mx/1000)}k</text>
  <text x="${P-4}" y="${H-22}" font-size="10" text-anchor="end" fill="#5b6b82">0</text></svg>`; }
 
@@ -130,25 +130,25 @@ function pPar(){ return `<header class="pg"><h1>Pareceres jurídicos</h1><p>Inte
  <div class="grid2" style="grid-template-columns:1fr 1.7fr"><div class="card"><h2>Solicitações</h2><div class="pl">
  ${PARS.map((p,i)=>`<div class="pi ${i==0?'on':''}"><span>${p[0]}</span><span class="tag ${p[2]}">${p[1]}</span></div>`).join('')}</div>
  <p class="ref" style="margin-top:10px">Exemplo aberto: o parecer emitido.</p></div>
- <div class="card"><article id="parecer"><div class="head"><span class="tag t-g">Emitido</span> <span class="ref">Parecer nº 001/2027 (exemplo fictício)</span>
+ <div class="card paper-wrap"><article id="parecer"><div class="letterhead"><div class="lh-mark">[Escritório de Advocacia Tributária]</div><div class="lh-sub">Consultoria e contencioso tributário · São Paulo</div></div><div class="head"><span class="tag t-g">Emitido</span> <span class="ref">Parecer nº 001/2027 (exemplo fictício)</span>
  <h2 style="font-size:20px;margin-top:6px">Aproveitamento de crédito de CBS em insumos de produção</h2><div class="ref">Cliente: Indústria Exemplo Ltda (fictícia) · Achado: 27 NF-e · R$ 31.050</div></div>
  <h3>Pergunta</h3><p>As aquisições de insumos de produção listadas no achado, feitas de fornecedores do regime regular em jan/2027, geram direito a crédito de CBS não apropriado pela empresa?</p>
  <h3>Fatos e evidências</h3><p>O Radar identificou 27 NF-e de insumos com CBS destacada no XML e sem o crédito correspondente na escrituração (XML × SPED). O cálculo foi feito por regras determinísticas e revisado pelo contador auditor, com amostra de controle.</p>
- <h3>Fundamento</h3><p>Lei Complementar nº 214/2025, dispositivos sobre a não cumulatividade da CBS e as hipóteses de vedação ao crédito; regulamentação aplicável à NF-e com o grupo IBS/CBS.</p>
+ <h3>Fundamento</h3><p>Lei Complementar nº 214/2025<sup class="fn">1</sup>, dispositivos sobre a não cumulatividade da CBS e as hipóteses de vedação ao crédito; regulamentação aplicável à NF-e com o grupo IBS/CBS<sup class="fn">2</sup>.</p>
  <h3>Análise e conclusão</h3><p>Os insumos são empregados na atividade produtiva e não se enquadram nas hipóteses de vedação. Conclui-se, salvo melhor juízo, pela possibilidade de apropriação do crédito, condicionada à regularidade documental de cada nota.</p>
  <h3>Recomendação</h3><p>Ajustar a parametrização do ERP para apropriação do crédito nas próximas entradas e avaliar a apropriação das notas do período, após aprovação do time fiscal da empresa.</p>
  <h3>Ressalvas</h3><p>Parecer restrito aos fatos e documentos apresentados. A regulamentação da Reforma está em evolução; alterações normativas posteriores podem alterar a conclusão.</p>
  <h3>Vigência</h3><p>Válido para o período analisado (jan/2027), sujeito a revisão em caso de nova regulamentação.</p>
- <div class="sig">Dra. [Advogada parceira] — OAB/SP<br><small>Parecer emitido e faturado diretamente pela advogada.</small></div></article>
+ <p class="place">São Paulo, fevereiro de 2027.</p><div class="sig"><span class="sigline"></span>Dra. [Advogada parceira]<br><span class="oab">OAB/SP</span><br><small>Parecer emitido e faturado diretamente pela advogada.</small></div><ol class="footnotes"><li>Lei Complementar nº 214, de 16 de janeiro de 2025 — institui o IBS e a CBS; regras de não cumulatividade e vedações ao crédito.</li><li>Leiaute da NF-e com o grupo IBS/CBS, conforme regulamentação vigente (a confirmar no Portal NF-e).</li></ol></article>
  <button id="btnCiente" class="btn ${ciente?'done':'gold'}" onclick="ciente=!ciente;render()">${ciente?'✓ Ciente — ajuste aprovado':'Ciente / aprovar ajuste'}</button>
  <button class="btn l" onclick="window.print()">Baixar PDF</button>
  ${ciente?'<p class="ref" style="margin-top:8px">Registrado na trilha de auditoria (simulação): aprovado pelo time fiscal do cliente.</p>':''}</div></div>${FOOT}`; }
 
 function pComo(){ return `<header class="pg"><h1>Como funciona / Parceria</h1><p>Três papéis independentes, contratos separados · decisão final sempre do cliente</p></header>
  <div class="roles">
- <div class="card"><h2>💻 Retentiva — tecnologia</h2><ul class="ck"><li>Lê XML, SPED e relatórios do ERP</li><li>Cálculo determinístico pelas regras da LC 214/2025</li><li>IA classifica e explica cada achado citando a norma</li><li>Cobra só a tecnologia</li></ul></div>
- <div class="card"><h2>📋 Contador auditor tributário</h2><ul class="ck"><li>Independente</li><li>Revisa os achados e a amostra de controle</li><li>Validação operacional antes do parecer</li></ul></div>
- <div class="card"><h2>⚖️ Advogada tributarista</h2><ul class="ck"><li>Somente o parecer jurídico, assinado por ela</li><li>Honorários direto ao cliente, contrato próprio</li><li>Sem comissão nem divisão de honorários (regras da OAB)</li></ul></div></div>
+ <div class="card"><h2>Retentiva — tecnologia</h2><ul class="ck"><li>Lê XML, SPED e relatórios do ERP</li><li>Cálculo determinístico pelas regras da LC 214/2025</li><li>IA classifica e explica cada achado citando a norma</li><li>Cobra só a tecnologia</li></ul></div>
+ <div class="card"><h2>Contador auditor tributário</h2><ul class="ck"><li>Independente</li><li>Revisa os achados e a amostra de controle</li><li>Validação operacional antes do parecer</li></ul></div>
+ <div class="card"><h2>Advogada tributarista</h2><ul class="ck"><li>Somente o parecer jurídico, assinado por ela</li><li>Honorários direto ao cliente, contrato próprio</li><li>Sem comissão nem divisão de honorários (regras da OAB)</li></ul></div></div>
  <div class="card"><h2>Fluxo de cada achado</h2><div class="steps">${['IA lê e classifica','Regras calculam','Contador auditor revisa','Advogada emite parecer','Cliente aprova'].map((s,i)=>`<div class="step"><b>${i+1}. ${s.split(' ')[0]}</b>${s}</div>`).join('')}</div></div>
  <div class="card"><h2>Segurança e dados</h2><ul class="ck">
  <li>Pasta do Google Drive do próprio cliente, com acesso só leitura</li><li>Dados pessoais mascarados antes da análise</li><li>Sem acesso ao ERP e sem instalar nada</li><li>Nenhum ajuste fiscal sem aprovação do cliente · trilha de auditoria</li>
@@ -211,13 +211,37 @@ function pDocs(){ const d=DOCS[docSel];
  return `<header class="pg"><h1>Documentos</h1><p>Arquivos lidos da pasta do Drive do cliente (só leitura) · nomes e conteúdo fictícios</p></header>
  <div class="grid2"><div class="card"><h2>Arquivos enviados</h2><div class="pl">
  ${DOCS.map((f,i)=>`<div class="pi ${i==docSel?'on':''}" onclick="docSel=${i};render()"><span><b style="font-size:12.5px;word-break:break-all">${f.n}</b><div class="ref">${f.t} · ${f.s}</div></span><span><span class="tag t-g">mascarado ✓</span> <span class="tag t-g">processado ✓</span></span></div>`).join('')}</div></div>
- <div class="card"><h2>Visualizador <small>${d.n}</small></h2>
+ <div class="card exhibit"><h2>${d.x===undefined?'Visualizador':(d.x===0?'Anexo I — NF-e 4512':'Anexo II — NF-e 4530')} <small>${d.n}</small></h2>
  ${d.x===undefined?'<p class="ref">Pré-visualização disponível para XML de NF-e. Selecione uma das notas 4512 ou 4530.</p>':
- `${d.x===0?'<div class="note" style="background:#fde2e1;color:#b42318;border-color:#b42318">NF-e 004512 autorizada <b>sem o grupo IBS/CBS</b> — sinalizada (achado “NF-e autorizada sem grupo IBS/CBS”).</div>':'<div class="note" style="background:#dcf5e7;color:#08703c;border-color:#0a7a42">NF-e 004530 com o grupo IBS/CBS preenchido — conforme.</div>'}
+ `${d.x===0?'<div class="note bad">NF-e 004512 autorizada <b>sem o grupo IBS/CBS</b> — sinalizada (achado “NF-e autorizada sem grupo IBS/CBS”).</div>':'<div class="note good">NF-e 004530 com o grupo IBS/CBS preenchido — conforme.</div>'}
  <pre class="xml">${xmlOf(d.x)}</pre>${d.x===0?'<button class="btn" onclick="openAchado(1)">Abrir achado relacionado</button>':''}`}
  </div></div>${FOOT}`; }
 
-const PAGES={assistente:pChat,documentos:pDocs,visao:pVisao,divergencias:pDiv,creditos:pCred,simulador:pSim,pareceres:pPar,como:pComo};
+
+// ---------- Planos ----------
+const PLANOS=[['Essencial','1 CNPJ · até 2.000 NF-e/mês',6500,22000,2800],['Profissional','Até 3 CNPJs · inclui simulador de split payment',9000,28000,3800],['Governança','Até 10 CNPJs · inclui atualização normativa',14000,36000,5000]];
+function pPlanos(){ const R=v=>'R$ '+v.toLocaleString('pt-BR');
+ return `<header class="pg"><h1>Planos</h1><p>Três etapas, cada uma com decisão do cliente antes de seguir para a próxima</p><span class="draft">valores de referência (rascunho)</span></header>
+ <section class="etapas">
+ <div class="etapa"><div class="n">Etapa I</div><h2>Diagnóstico</h2><div class="dur">10 dias úteis · pagamento único</div><p class="quote">A fotografia da situação.</p><p>Auditoria de um período fechado. Entregamos um relatório com as divergências encontradas, os créditos que podem ser recuperados e os riscos de autuação.</p></div>
+ <div class="etapa"><div class="n">Etapa II</div><h2>Piloto</h2><div class="dur">6 semanas · com notas reais</div><p>O Radar roda com as notas reais da empresa. O cliente <b>não troca de ERP e não precisa de TI</b>: exporta XML, SPED e relatórios para uma pasta do Drive com acesso só leitura.</p><p>O contador auditor revisa os achados, a advogada emite os pareceres e o cliente recebe relatórios semanais. Ao final, decide se continua.</p></div>
+ <div class="etapa"><div class="n">Etapa III</div><h2>Mensal</h2><div class="dur">auditoria contínua</div><p>Auditoria das notas de cada mês, alertas quando aparece uma divergência e relatório mensal com créditos, riscos e pendências.</p></div>
+ </section>
+ <div class="card"><h2>Investimento por plano <small>Valores sem impostos. Parecer jurídico da advogada parceira: honorários à parte, direto ao cliente.</small></h2>
+ <div class="tw"><table class="price"><thead><tr><th>Plano</th><th>Diagnóstico</th><th>Piloto (6 semanas)</th><th>Mensal</th></tr></thead><tbody>
+ ${PLANOS.map((x,i)=>`<tr class="${i==1?'mid':''}"><td><b>${x[0]}</b><span>${x[1]}</span></td><td class="m" data-l="Diagnóstico">${R(x[2])}</td><td class="m" data-l="Piloto">${R(x[3])}</td><td class="m" data-l="Mensal">${R(x[4])}<small style="font:400 12px var(--sans);color:var(--mut)">/mês</small></td></tr>`).join('')}
+ </tbody></table></div></div>
+ <div class="box"><h2>Adicional opcional: integração direta com o ERP (só leitura)</h2>
+ <p>R$ 8–15 mil para ERPs como Omie, Bling e Sankhya, ou R$ 15–30 mil para TOTVS, SAP e Senior, mais R$ 800–1.500/mês de manutenção. Valores estimados; não é necessário para começar.</p></div>
+ <div class="card"><h2>Condições</h2><div class="conds">
+ <div><b>Mini-demo grátis</b>1 mês, 1 CNPJ, até 5 achados entregues em 48 h.</div>
+ <div><b>Variável sobre resultado</b>+20% só sobre créditos recuperados e homologados. Ex.: R$ 50 mil recuperados → R$ 10 mil. Teto a definir.</div>
+ <div><b>Diagnóstico descontado</b>100% abatido se o piloto for contratado em até 30 dias.</div>
+ <div><b>Saída livre</b>Sem fidelidade após 3 meses de plano mensal.</div>
+ <div><b>Vagas de piloto</b>5 vagas no 1º trimestre de 2027.</div>
+ </div></div>${FOOT}`; }
+
+const PAGES={planos:pPlanos,assistente:pChat,documentos:pDocs,visao:pVisao,divergencias:pDiv,creditos:pCred,simulador:pSim,pareceres:pPar,como:pComo};
 function render(){ const k=(location.hash||'#visao').slice(1); const p=PAGES[k]?k:'visao';
  $('#main').innerHTML=PAGES[p](); document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+p));
  if(p==='simulador'){ document.querySelectorAll('.form input').forEach(i=>i.addEventListener('input',calcSim)); calcSim(); } }
