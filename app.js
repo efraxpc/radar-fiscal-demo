@@ -219,24 +219,23 @@ function pDocs(){ const d=DOCS[docSel];
 
 
 // ---------- Planos ----------
-const PLANOS=[['Essencial','1 CNPJ · até 2.000 NF-e/mês',6500,22000,2800],['Profissional','Até 3 CNPJs · inclui simulador de split payment',9000,28000,3800],['Governança','Até 10 CNPJs · inclui atualização normativa',14000,36000,5000]];
-function pPlanos(){ const R=v=>'R$ '+v.toLocaleString('pt-BR');
- return `<header class="pg"><h1>Planos</h1><p>Três etapas, cada uma com decisão do cliente antes de seguir para a próxima</p><span class="draft">valores de referência (rascunho)</span></header>
+const PLANOS=[['Essencial','1 CNPJ · até 2.000 NF-e/mês','Ponto de partida: auditoria das notas e relatório de divergências, créditos e riscos'],['Profissional','Até 3 CNPJs','Tudo do Essencial + simulador de split payment'],['Governança','Até 10 CNPJs','Tudo do Profissional + atualização normativa contínua']];
+function pPlanos(){
+ return `<header class="pg"><h1>Planos</h1><p>Três etapas, cada uma com decisão do cliente antes de seguir para a próxima</p><span class="draft">valores sob proposta</span></header>
  <section class="etapas">
  <div class="etapa"><div class="n">Etapa I</div><h2>Diagnóstico</h2><div class="dur">10 dias úteis · pagamento único</div><p class="quote">A fotografia da situação.</p><p>Auditoria de um período fechado. Entregamos um relatório com as divergências encontradas, os créditos que podem ser recuperados e os riscos de autuação.</p></div>
  <div class="etapa"><div class="n">Etapa II</div><h2>Piloto</h2><div class="dur">6 semanas · com notas reais</div><p>O Radar roda com as notas reais da empresa. O cliente <b>não troca de ERP e não precisa de TI</b>: exporta XML, SPED e relatórios para uma pasta do Drive com acesso só leitura.</p><p>O contador auditor revisa os achados, a advogada emite os pareceres e o cliente recebe relatórios semanais. Ao final, decide se continua.</p></div>
  <div class="etapa"><div class="n">Etapa III</div><h2>Mensal</h2><div class="dur">auditoria contínua</div><p>Auditoria das notas de cada mês, alertas quando aparece uma divergência e relatório mensal com créditos, riscos e pendências.</p></div>
  </section>
- <div class="card"><h2>Investimento por plano <small>Valores sem impostos. Parecer jurídico da advogada parceira: honorários à parte, direto ao cliente.</small></h2>
- <div class="tw"><table class="price"><thead><tr><th>Plano</th><th>Diagnóstico</th><th>Piloto (6 semanas)</th><th>Mensal</th></tr></thead><tbody>
- ${PLANOS.map((x,i)=>`<tr class="${i==1?'mid':''}"><td><b>${x[0]}</b><span>${x[1]}</span></td><td class="m" data-l="Diagnóstico">${R(x[2])}</td><td class="m" data-l="Piloto">${R(x[3])}</td><td class="m" data-l="Mensal">${R(x[4])}<small style="font:400 12px var(--sans);color:var(--mut)">/mês</small></td></tr>`).join('')}
- </tbody></table></div></div>
+ <div class="card"><h2>Planos por porte do cliente <small>Valores sob proposta, conforme o porte e o escopo de cada cliente. Parecer jurídico da advogada parceira: honorários à parte, direto ao cliente.</small></h2>
+ <div class="tw"><table class="price"><thead><tr><th>Plano</th><th>Porte</th><th>Inclui</th></tr></thead><tbody>
+ ${PLANOS.map((x,i)=>`<tr class="${i==1?'mid':''}"><td><b>${x[0]}</b></td><td data-l="Porte">${x[1]}</td><td data-l="Inclui">${x[2]}</td></tr>`).join('')}
+ </tbody></table></div><p style="margin:12px 0 0"><b>Valores sob proposta.</b></p></div>
  <div class="box"><h2>Adicional opcional: integração direta com o ERP (só leitura)</h2>
- <p>R$ 8–15 mil para ERPs como Omie, Bling e Sankhya, ou R$ 15–30 mil para TOTVS, SAP e Senior, mais R$ 800–1.500/mês de manutenção. Valores estimados; não é necessário para começar.</p></div>
+ <p>Conexão via API com ERPs como Omie, Bling e Sankhya, ou com ERPs corporativos como TOTVS, SAP e Senior. Escopo definido caso a caso; não é necessário para começar.</p></div>
  <div class="card"><h2>Condições</h2><div class="conds">
  <div><b>Mini-demo grátis</b>1 mês, 1 CNPJ, até 5 achados entregues em 48 h.</div>
- <div><b>Variável sobre resultado</b>+20% só sobre créditos recuperados e homologados. Ex.: R$ 50 mil recuperados → R$ 10 mil. Teto a definir.</div>
- <div><b>Diagnóstico descontado</b>100% abatido se o piloto for contratado em até 30 dias.</div>
+ <div><b>Diagnóstico descontado</b>Abatido integralmente se o piloto for contratado em até 30 dias.</div>
  <div><b>Saída livre</b>Sem fidelidade após 3 meses de plano mensal.</div>
  <div><b>Vagas de piloto</b>5 vagas no 1º trimestre de 2027.</div>
  </div></div>${FOOT}`; }
