@@ -3,7 +3,7 @@ const $ = s => document.querySelector(s);
 const brl = v => v.toLocaleString('pt-BR', {style:'currency', currency:'BRL', maximumFractionDigits:0});
 const FOOT = '<footer><span class="rule"></span>Sem acesso ao ERP · previsto: processamento no Brasil, sem treinar modelos com os dados, exclusão em 30 dias · Valores fictícios · Retentiva Consultoria</footer>';
 
-const FL = (a) => { const n=['IA','Regras','Contador auditor','Parecer','Cliente'];
+const FL = (a) => { const n=['IA','Regras','Contador(a) auditor(a)','Parecer','Cliente'];
   return '<div class="flow">'+n.map((x,i)=>`<span class="${a[i]==1?'ok':a[i]==2?'wait':''}">${x} ${a[i]==1?'✓':a[i]==2?'⏳':''}</span>`).join('→')+'</div>'; };
 
 const ACHADOS = [
@@ -36,7 +36,7 @@ function openAchado(i){ const a=ACHADOS[i]; const ns=notas(a);
   <div class="tw"><table><tr><th>Número</th><th>Fornecedor</th><th>CFOP</th><th>cClassTrib ERP</th><th>Esperado</th><th>Valor</th><th>${a.id==1||a.id==2?'Ajuste':'Crédito'}</th></tr>
   ${ns.map(n=>`<tr><td>${n.num}</td><td>${n.f}</td><td>${n.cfop}</td><td class="r">${n.erp}</td><td class="g">${n.esp}</td><td>${brl(n.val)}</td><td class="${n.cr<0?'r':'g'}"><b>${brl(n.cr)}</b></td></tr>`).join('')}</table></div>
   <h3>Fundamento</h3><p>${a.fund}</p>
-  <h3>Fluxo de validação</h3><div class="steps">${['IA','Regras','Contador auditor','Parecer','Cliente'].map((s,k)=>`<div class="step"><b>${s}</b>${desc[k]}<div style="margin-top:6px"><span class="tag ${a.fl[k]==1?'t-g':a.fl[k]==2?'t-o':'t-n'}">${STEPS[a.fl[k]][0]}</span></div></div>`).join('')}</div>
+  <h3>Fluxo de validação</h3><div class="steps">${['IA','Regras','Contador(a) auditor(a)','Parecer','Cliente'].map((s,k)=>`<div class="step"><b>${s}</b>${desc[k]}<div style="margin-top:6px"><span class="tag ${a.fl[k]==1?'t-g':a.fl[k]==2?'t-o':'t-n'}">${STEPS[a.fl[k]][0]}</span></div></div>`).join('')}</div>
   <p class="ref" style="margin-top:12px">Nenhum ajuste fiscal é feito sem aprovação do time do cliente. Notas e fornecedores fictícios.</p>
   <a class="btn" href="#pareceres" onclick="closeDrawer()">Ver pareceres</a><button class="btn l" onclick="closeDrawer()">Fechar</button>`;
   document.body.classList.add('dopen'); $('#drawer').setAttribute('aria-hidden','false'); }
@@ -44,7 +44,7 @@ function closeDrawer(){ document.body.classList.remove('dopen'); $('#drawer').se
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer();});
 
 // ---------- Páginas ----------
-function pVisao(){ return `<header class="pg"><h1>Simulação — jan/2027 (CBS em vigor)</h1><p>Auditoria independente das notas: IA + regras da LC 214/2025 + contador auditor + parecer da advogada tributarista</p></header>
+function pVisao(){ return `<header class="pg"><h1>Simulação — jan/2027 (CBS em vigor)</h1><p>Auditoria independente das notas: IA + regras da LC 214/2025 + contador(a) auditor(a) + parecer da advogada tributarista</p></header>
  <section class="kpis">
   <div class="kpi"><div class="l">Notas com divergência</div><div class="v o">62</div><div class="s">2,1% das 3.000 NF-e · sem grupo IBS/CBS: 18</div></div>
   <div class="kpi"><div class="l">Créditos IBS/CBS a recuperar</div><div class="v g">R$ 48.720</div><div class="s">com evidência nota a nota · 41 notas</div></div>
@@ -76,12 +76,12 @@ function pDiv(){ const rows=DIV.filter(r=>fTipo==='Todos'||r.t===fTipo);
 const CRED=[['Insumos de produção',31050,27],['Frete (CT-e)',17670,14],['Energia elétrica',6240,3],['Serviços de manutenção',4380,9],['Bens do ativo imobilizado',3910,2],['Aluguel e locação',2160,2]];
 function pCred(){ const max=Math.max(...CRED.map(c=>c[1])), W=520, bh=34;
  const svg=`<svg viewBox="0 0 ${W} ${CRED.length*(bh+12)}" width="100%" role="img" aria-label="Créditos por categoria">${CRED.map((c,i)=>{const w=(c[1]/max)*(W-220);const y=i*(bh+12);
-  return `<text x="0" y="${y+21}" font-size="12" fill="#14213d">${c[0]}</text><rect x="160" y="${y}" width="${w}" height="${bh}" rx="1" fill="${i%2?'#3a5378':'#0b1f3a'}"/><text x="${165+w}" y="${y+21}" font-size="12" fill="#8a6a35" font-weight="600">${brl(c[1])}</text>`;}).join('')}</svg>`;
+  return `<text x="0" y="${y+21}" font-size="12" fill="#1F2933">${c[0]}</text><rect x="160" y="${y}" width="${w}" height="${bh}" rx="1" fill="#0B2A5B"/><text x="${165+w}" y="${y+21}" font-size="12" fill="#1F2933" font-weight="600">${brl(c[1])}</text>`;}).join('')}</svg>`;
  const tot=CRED.reduce((s,c)=>s+c[1],0);
  return `<header class="pg"><h1>Créditos IBS/CBS não aproveitados</h1><p>Créditos identificados com evidência por nota · sujeitos a revisão do contador e parecer</p></header>
  <section class="kpis"><div class="kpi"><div class="l">Total identificado</div><div class="v g">${brl(tot)}</div><div class="s">soma das categorias (simulação)</div></div>
  <div class="kpi"><div class="l">Já com parecer</div><div class="v">R$ 31.050</div><div class="s">insumos de produção</div></div>
- <div class="kpi"><div class="l">Em revisão</div><div class="v o">${brl(tot-31050)}</div><div class="s">contador auditor</div></div>
+ <div class="kpi"><div class="l">Em revisão</div><div class="v o">${brl(tot-31050)}</div><div class="s">contador(a) auditor(a)</div></div>
  <div class="kpi"><div class="l">Notas com evidência</div><div class="v">${CRED.reduce((s,c)=>s+c[2],0)}</div><div class="s">XML × SPED</div></div></section>
  <div class="grid2"><div class="card"><h2>Créditos por categoria</h2>${svg}</div>
  <div class="card"><h2>Lista</h2><table><tr><th>Categoria</th><th>Notas</th><th>Crédito</th></tr>${CRED.map(c=>`<tr><td>${c[0]}</td><td>${c[2]}</td><td class="g"><b>${brl(c[1])}</b></td></tr>`).join('')}</table>
@@ -99,7 +99,7 @@ function pSim(){ return `<header class="pg"><h1>Simulador de split payment</h1><
  </div></div>
  <section class="out" id="simout"></section>
  <div class="card"><h2>Mês a mês <small>Débito retido na hora × crédito das compras devolvido após o prazo</small></h2><div id="simchart"></div>
- <div class="legend"><span><i style="background:#9b3b35"></i>Débito retido</span><span><i style="background:#3f6b53"></i>Crédito devolvido</span><span><i style="background:#b08d57"></i>Saldo preso acumulado</span></div></div>${FOOT}`; }
+ <div class="legend"><span><i style="background:#B4B9C2"></i>Débito retido</span><span><i style="background:#5B7BB0"></i>Crédito devolvido</span><span><i style="background:#0B2A5B"></i>Saldo preso acumulado</span></div></div>${FOOT}`; }
 function calcSim(){ ['fat','pct','prazo','cbs','ibs'].forEach(k=>{const v=parseFloat($('#s_'+k).value);SIM[k]=isNaN(v)?0:v;});
  const al=(SIM.cbs+SIM.ibs)/100, deb=SIM.fat*al, cred=SIM.fat*SIM.pct/100*al, lag=SIM.prazo/30;
  const M=['Jan','Fev','Mar','Abr','Mai','Jun'], data=M.map((m,i)=>{
@@ -116,11 +116,11 @@ function calcSim(){ ['fat','pct','prazo','cbs','ibs'].forEach(k=>{const v=parseF
  const y=v=>H-25-(v/mx)*(H-45);
  $('#simchart').innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%">
  <line x1="${P}" y1="${H-25}" x2="${W}" y2="${H-25}" stroke="#d9d3c4"/>
- ${data.map((d,i)=>{const x=P+i*bw+8;return `<rect x="${x}" y="${y(d.deb)}" width="${bw/2-10}" height="${H-25-y(d.deb)}" fill="#9b3b35" rx="1"/>
-  <rect x="${x+bw/2-8}" y="${y(d.dev)}" width="${bw/2-10}" height="${H-25-y(d.dev)}" fill="#3f6b53" rx="1"/>
+ ${data.map((d,i)=>{const x=P+i*bw+8;return `<rect x="${x}" y="${y(d.deb)}" width="${bw/2-10}" height="${H-25-y(d.deb)}" fill="#B4B9C2" rx="1"/>
+  <rect x="${x+bw/2-8}" y="${y(d.dev)}" width="${bw/2-10}" height="${H-25-y(d.dev)}" fill="#5B7BB0" rx="1"/>
   <text x="${x+bw/2-10}" y="${H-8}" font-size="12" text-anchor="middle" fill="#5b6b82">${d.m}</text>`;}).join('')}
- <polyline fill="none" stroke="#b08d57" stroke-width="2" points="${data.map((d,i)=>`${P+i*bw+bw/2-2},${y(d.preso)}`).join(' ')}"/>
- ${data.map((d,i)=>`<circle cx="${P+i*bw+bw/2-2}" cy="${y(d.preso)}" r="3.5" fill="#b08d57"/>`).join('')}
+ <polyline fill="none" stroke="#0B2A5B" stroke-width="2" points="${data.map((d,i)=>`${P+i*bw+bw/2-2},${y(d.preso)}`).join(' ')}"/>
+ ${data.map((d,i)=>`<circle cx="${P+i*bw+bw/2-2}" cy="${y(d.preso)}" r="3.5" fill="#0B2A5B"/>`).join('')}
  <text x="${P-4}" y="${y(mx)+4}" font-size="10" text-anchor="end" fill="#5b6b82">${Math.round(mx/1000)}k</text>
  <text x="${P-4}" y="${H-22}" font-size="10" text-anchor="end" fill="#5b6b82">0</text></svg>`; }
 
@@ -133,7 +133,7 @@ function pPar(){ return `<header class="pg"><h1>Pareceres jurídicos</h1><p>Inte
  <div class="card paper-wrap"><article id="parecer"><div class="letterhead"><div class="lh-mark">[Escritório de Advocacia Tributária]</div><div class="lh-sub">Consultoria e contencioso tributário · São Paulo</div></div><div class="head"><span class="tag t-g">Emitido</span> <span class="ref">Parecer nº 001/2027 (exemplo fictício)</span>
  <h2 style="font-size:20px;margin-top:6px">Aproveitamento de crédito de CBS em insumos de produção</h2><div class="ref">Cliente: Indústria Exemplo Ltda (fictícia) · Achado: 27 NF-e · R$ 31.050</div></div>
  <h3>Pergunta</h3><p>As aquisições de insumos de produção listadas no achado, feitas de fornecedores do regime regular em jan/2027, geram direito a crédito de CBS não apropriado pela empresa?</p>
- <h3>Fatos e evidências</h3><p>O Radar identificou 27 NF-e de insumos com CBS destacada no XML e sem o crédito correspondente na escrituração (XML × SPED). O cálculo foi feito por regras determinísticas e revisado pelo contador auditor, com amostra de controle.</p>
+ <h3>Fatos e evidências</h3><p>O Radar identificou 27 NF-e de insumos com CBS destacada no XML e sem o crédito correspondente na escrituração (XML × SPED). O cálculo foi feito por regras determinísticas e revisado pelo contador(a) auditor(a), com amostra de controle.</p>
  <h3>Fundamento</h3><p>Lei Complementar nº 214/2025<sup class="fn">1</sup>, dispositivos sobre a não cumulatividade da CBS e as hipóteses de vedação ao crédito; regulamentação aplicável à NF-e com o grupo IBS/CBS<sup class="fn">2</sup>.</p>
  <h3>Análise e conclusão</h3><p>Os insumos são empregados na atividade produtiva e não se enquadram nas hipóteses de vedação. Conclui-se, salvo melhor juízo, pela possibilidade de apropriação do crédito, condicionada à regularidade documental de cada nota.</p>
  <h3>Recomendação</h3><p>Ajustar a parametrização do ERP para apropriação do crédito nas próximas entradas e avaliar a apropriação das notas do período, após aprovação do time fiscal da empresa.</p>
@@ -147,9 +147,9 @@ function pPar(){ return `<header class="pg"><h1>Pareceres jurídicos</h1><p>Inte
 function pComo(){ return `<header class="pg"><h1>Como funciona / Parceria</h1><p>Três papéis independentes, contratos separados · decisão final sempre do cliente</p></header>
  <div class="roles">
  <div class="card"><h2>Retentiva — tecnologia</h2><ul class="ck"><li>Lê XML, SPED e relatórios do ERP</li><li>Cálculo determinístico pelas regras da LC 214/2025</li><li>IA classifica e explica cada achado citando a norma</li><li>Cobra só a tecnologia</li></ul></div>
- <div class="card"><h2>Contador auditor tributário</h2><ul class="ck"><li>Independente</li><li>Revisa os achados e a amostra de controle</li><li>Validação operacional antes do parecer</li></ul></div>
+ <div class="card"><h2>Contador(a) auditor(a) tributário(a)</h2><ul class="ck"><li>Independente</li><li>Revisa os achados e a amostra de controle</li><li>Validação operacional antes do parecer</li></ul></div>
  <div class="card"><h2>Advogada tributarista</h2><ul class="ck"><li>Somente o parecer jurídico, assinado por ela</li><li>Honorários direto ao cliente, contrato próprio</li><li>Sem comissão nem divisão de honorários (regras da OAB)</li></ul></div></div>
- <div class="card"><h2>Fluxo de cada achado</h2><div class="steps">${['IA lê e classifica','Regras calculam','Contador auditor revisa','Advogada emite parecer','Cliente aprova'].map((s,i)=>`<div class="step"><b>${i+1}. ${s.split(' ')[0]}</b>${s}</div>`).join('')}</div></div>
+ <div class="card"><h2>Fluxo de cada achado</h2><div class="steps">${['IA lê e classifica','Regras calculam','Contador(a) auditor(a) revisa','Advogada emite parecer','Cliente aprova'].map((s,i)=>`<div class="step"><b>${s.split(' ')[0]}</b>${s}</div>`).join('')}</div></div>
  <div class="card"><h2>Segurança e dados</h2><ul class="ck">
  <li>Pasta do Google Drive do próprio cliente, com acesso só leitura</li><li>Dados pessoais mascarados antes da análise</li><li>Sem acesso ao ERP e sem instalar nada</li><li>Nenhum ajuste fiscal sem aprovação do cliente · trilha de auditoria</li>
  <li><i>Previsto:</i> processamento no Brasil, sem treinar modelos com os dados, exclusão em 30 dias, DPA/LGPD</li></ul></div>${FOOT}`; }
@@ -157,7 +157,7 @@ function pComo(){ return `<header class="pg"><h1>Como funciona / Parceria</h1><p
 
 // ---------- Assistente (chat simulado, 100% offline) ----------
 const QA=[
- {k:['4512','sinaliz','nota'],q:'Por que a nota 4512 foi sinalizada?',a:'A <b>NF-e 004512</b> (Fornecedor B, CFOP 1101) foi autorizada <b>sem o grupo IBS/CBS</b>, exigido desde 03/08/2026 conforme a regulamentação da LC 214/2025. A Sefaz ainda não rejeita esse caso — “nota autorizada não é nota correta”. Está com o contador auditor para revisão.',l:['#documentos','Ver XML da nota 4512']},
+ {k:['4512','sinaliz','nota'],q:'Por que a nota 4512 foi sinalizada?',a:'A <b>NF-e 004512</b> (Fornecedor B, CFOP 1101) foi autorizada <b>sem o grupo IBS/CBS</b>, exigido desde 03/08/2026 conforme a regulamentação da LC 214/2025. A Sefaz ainda não rejeita esse caso — “nota autorizada não é nota correta”. Está com o contador(a) auditor(a) para revisão.',l:['#documentos','Ver XML da nota 4512']},
  {k:['crédito','credito','recuperar','cbs'],q:'Quanto de crédito de CBS posso recuperar em jan/2027?',a:'Na simulação de jan/2027 foram identificados <b>R$ 48.720</b> em créditos IBS/CBS (41 notas). O maior bloco é <b>insumos de produção: R$ 31.050</b> em 27 NF-e, já com parecer emitido. A apropriação depende da aprovação do seu time fiscal (não cumulatividade, LC 214/2025).',a2:0,l:['achado:0','Abrir achado de insumos']},
  {k:['split','caixa','giro'],q:'Qual o impacto do split payment no meu caixa?',a:'Com faturamento de R$ 1,5 mi/mês, 60% de compras com crédito e crédito devolvido em ~45 dias, o débito é retido na liquidação e o crédito volta depois: na simulação ficam cerca de <b>R$ 143 mil presos em capital de giro</b>. Lembrete: o split payment ainda não tem data obrigatória; simulação ilustrativa.',l:['#simulador','Abrir simulador']},
  {k:['advogada','parecer','jurídic','juridic','analisar'],q:'O que a advogada precisa analisar?',a:'Há <b>3 pareceres pendentes</b>: enquadramento de produto em alíquota reduzida (9 notas, cClassTrib divergente), crédito de IBS sobre frete (14 CT-e) e risco das notas sem grupo IBS/CBS. Ela recebe os achados com evidência nota a nota e emite o parecer, faturado diretamente ao cliente.',l:['#pareceres','Ver pareceres']}
@@ -224,7 +224,7 @@ function pPlanos(){
  return `<header class="pg"><h1>Planos</h1><p>Três etapas, cada uma com decisão do cliente antes de seguir para a próxima</p><span class="draft">valores sob proposta</span></header>
  <section class="etapas">
  <div class="etapa"><div class="n">Etapa I</div><h2>Diagnóstico</h2><div class="dur">10 dias úteis · pagamento único</div><p class="quote">A fotografia da situação.</p><p>Auditoria de um período fechado. Entregamos um relatório com as divergências encontradas, os créditos que podem ser recuperados e os riscos de autuação.</p></div>
- <div class="etapa"><div class="n">Etapa II</div><h2>Piloto</h2><div class="dur">6 semanas · com notas reais</div><p>O Radar roda com as notas reais da empresa. O cliente <b>não troca de ERP e não precisa de TI</b>: exporta XML, SPED e relatórios para uma pasta do Drive com acesso só leitura.</p><p>O contador auditor revisa os achados, a advogada emite os pareceres e o cliente recebe relatórios semanais. Ao final, decide se continua.</p></div>
+ <div class="etapa"><div class="n">Etapa II</div><h2>Piloto</h2><div class="dur">6 semanas · com notas reais</div><p>O Radar roda com as notas reais da empresa. O cliente <b>não troca de ERP e não precisa de TI</b>: exporta XML, SPED e relatórios para uma pasta do Drive com acesso só leitura.</p><p>O contador(a) auditor(a) revisa os achados, a advogada emite os pareceres e o cliente recebe relatórios semanais. Ao final, decide se continua.</p></div>
  <div class="etapa"><div class="n">Etapa III</div><h2>Mensal</h2><div class="dur">auditoria contínua</div><p>Auditoria das notas de cada mês, alertas quando aparece uma divergência e relatório mensal com créditos, riscos e pendências.</p></div>
  </section>
  <div class="card"><h2>Planos por porte do cliente <small>Valores sob proposta, conforme o porte e o escopo de cada cliente. Parecer jurídico da advogada parceira: honorários à parte, direto ao cliente.</small></h2>
@@ -242,7 +242,9 @@ function pPlanos(){
 
 const PAGES={planos:pPlanos,assistente:pChat,documentos:pDocs,visao:pVisao,divergencias:pDiv,creditos:pCred,simulador:pSim,pareceres:pPar,como:pComo};
 function render(){ const k=(location.hash||'#visao').slice(1); const p=PAGES[k]?k:'visao';
- $('#main').innerHTML=PAGES[p](); document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+p));
+ const ks=[...document.querySelectorAll('#nav a')].map(a=>[a.getAttribute('href').slice(1),a.querySelector('span').textContent]);const ix=ks.findIndex(x=>x[0]===p);
+ $('#main').innerHTML='<div class="stepno">Passo '+(ix+1)+' de '+ks.length+'</div>'+PAGES[p]()+'<nav class="pager">'+(ix>0?'<a class="prev" href="#'+ks[ix-1][0]+'">← '+ks[ix-1][1]+'</a>':'<span></span>')+(ix<ks.length-1?'<a class="next" href="#'+ks[ix+1][0]+'">Próximo: '+ks[ix+1][1]+' →</a>':'')+'</nav>'; document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+p));
+ const on=document.querySelector('#nav a.on'); if(on&&on.scrollIntoView) on.parentNode.scrollLeft=on.offsetLeft-40;
  if(p==='simulador'){ document.querySelectorAll('.form input').forEach(i=>i.addEventListener('input',calcSim)); calcSim(); } }
 window.addEventListener('hashchange',()=>{closeDrawer();render();window.scrollTo(0,0);});
 render();
