@@ -140,3 +140,35 @@ body.dopen #drawer{transform:none;visibility:visible}
  #parecer{position:absolute;left:0;top:0;width:100%;padding:20px;border:0}
  #demo-banner{display:none}
 }
+
+/* Modo demonstração (v4) */
+.demo-badge{display:inline-block;background:#FFF4D6;color:#6B4E00;border:1px solid #E8C766;font-size:14px;font-weight:700;padding:4px 12px;border-radius:999px;margin-bottom:12px}
+.emps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 12px}
+.emp{font:inherit;text-align:left;padding:16px;border:1px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;color:var(--t)}
+.emp b{display:block;font-size:17px}.emp span{font-size:14px;color:var(--m)}
+.emp.on{border:2px solid var(--a);background:var(--soft)}
+.tabs{margin:20px 0 28px}
+.sl{display:grid;gap:22px;margin-bottom:32px}
+.sl label{display:flex;flex-direction:column;gap:8px;font-size:16px;color:var(--m)}
+.sl label b{font-size:22px;color:var(--a)}
+.sl input[type=range]{width:100%;accent-color:var(--a);height:28px}
+.sl select{font:inherit;font-size:18px;padding:10px 12px;border:1px solid #C9CED6;border-radius:10px;background:#fff}
+.prog{margin-top:24px}.pb{height:14px;background:var(--soft);border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+#pbar{height:100%;width:0;background:var(--a);transition:width .18s}
+.pl2{display:flex;justify-content:space-between;gap:12px;font-size:15px;color:var(--m);margin-top:8px}
+.alr{border-left:4px solid #B4B9C2;padding:14px 18px;margin:0 0 16px;background:var(--soft);border-radius:0 10px 10px 0;animation:fin .4s both}
+.alr h3{margin:4px 0 6px}.alr p{margin:0 0 6px;font-size:16px}
+.alr.s-r{border-color:var(--bad)}.alr.s-o{border-color:var(--a)}
+.sev{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--m)}
+.s-r .sev{color:var(--bad)}.s-o .sev{color:var(--a)}
+.alr:nth-child(2){animation-delay:.15s}.alr:nth-child(3){animation-delay:.3s}.alr:nth-child(4){animation-delay:.45s}.alr:nth-child(5){animation-delay:.6s}
+@keyframes fin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#rel{border:1px solid var(--line);border-radius:12px;padding:28px;margin-top:24px;font-size:16px}
+#rel table{font-size:15px}#rel td{padding:8px 10px 8px 0}
+@media (max-width:640px){.emps{grid-template-columns:1fr}#rel{padding:18px}}
+@media print{
+ body.prel *{visibility:hidden}
+ body.prel #rel,body.prel #rel *{visibility:visible}
+ body.prel #rel{position:absolute;left:0;top:0;width:100%;border:0;padding:0;margin:0;font-size:12pt}
+ @page{margin:14mm}
+}

@@ -240,11 +240,12 @@ function pPlanos(){
  <div><b>Vagas de piloto</b>5 vagas no 1º trimestre de 2027.</div>
  </div></div>${FOOT}`; }
 
-const PAGES={planos:pPlanos,assistente:pChat,documentos:pDocs,visao:pVisao,divergencias:pDiv,creditos:pCred,simulador:pSim,pareceres:pPar,como:pComo};
+const PAGES={experimente:pExp,planos:pPlanos,assistente:pChat,documentos:pDocs,visao:pVisao,divergencias:pDiv,creditos:pCred,simulador:pSim,pareceres:pPar,como:pComo};
 function render(){ const k=(location.hash||'#visao').slice(1); const p=PAGES[k]?k:'visao';
  const ks=[...document.querySelectorAll('#nav a')].map(a=>[a.getAttribute('href').slice(1),a.querySelector('span').textContent]);const ix=ks.findIndex(x=>x[0]===p);
  $('#main').innerHTML='<div class="stepno">Passo '+(ix+1)+' de '+ks.length+'</div>'+PAGES[p]()+'<nav class="pager">'+(ix>0?'<a class="prev" href="#'+ks[ix-1][0]+'">← '+ks[ix-1][1]+'</a>':'<span></span>')+(ix<ks.length-1?'<a class="next" href="#'+ks[ix+1][0]+'">Próximo: '+ks[ix+1][1]+' →</a>':'')+'</nav>'; document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+p));
  const on=document.querySelector('#nav a.on'); if(on&&on.scrollIntoView) on.parentNode.scrollLeft=on.offsetLeft-40;
+ if(p==='experimente') afterExp();
  if(p==='simulador'){ document.querySelectorAll('.form input').forEach(i=>i.addEventListener('input',calcSim)); calcSim(); } }
 window.addEventListener('hashchange',()=>{closeDrawer();render();window.scrollTo(0,0);});
 render();
